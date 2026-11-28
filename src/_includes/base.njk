@@ -10,7 +10,9 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{% if site.goatcounter %} https://gc.zgo.at{% endif %}; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src {{ site.janez_url }}{% if site.goatcounter %} https://{{ site.goatcounter }}.goatcounter.com{% endif %}; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 <link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#1A1916">
+<meta name="theme-color" content="#1A1916" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#EAE5DA" media="(prefers-color-scheme: light)">
+<meta name="color-scheme" content="dark light">
 <meta property="og:title" content="{{ title or site.ime }}">
 <meta property="og:description" content="{{ opis or site.opis }}">
 <meta property="og:url" content="{{ site.url }}{{ page.url }}">
