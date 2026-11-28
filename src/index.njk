@@ -1,0 +1,66 @@
+---
+layout: base.njk
+---
+<section class="uvod okvir">
+  <div class="uvod-besedilo">
+    <p class="oznaka"><span class="st">一</span>o meni</p>
+    <h1>{{ site.ime }}</h1>
+    <p class="podnaslov">Sem študent računalništva in informatike na VSŠ Nova Gorica.</p>
+    <p class="opis">Programiram v C# in modeliram v Fusion 360. Rad se lotim stvari, ki jih še ne znam, in ne odneham, dokler ne delujejo. Tu zbiram svoje projekte in zapiske o tem, kar se sproti učim.</p>
+
+    <div class="kontakt" id="kontakt">
+      <p class="oznaka"><span class="st">二</span>kontakt</p>
+      {% if site.email_ime and site.email_domena %}
+      <a class="email" id="mail" href="#kontakt" data-ime="{{ site.email_ime }}" data-domena="{{ site.email_domena }}">e-pošta</a>
+      {% endif %}
+      <ul class="povezave">
+        <li><a href="{{ site.github }}" rel="noopener noreferrer">github ↗</a></li>
+        <li><a href="{{ site.printables }}" rel="noopener noreferrer">printables ↗</a></li>
+        <li><button type="button" class="povezava-gumb" data-odpri-janeza>vprašaj janeza</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="uvod-risba">
+    <div class="risba">{% include "risba.njk" %}</div>
+    <p class="navpicno" aria-hidden="true">{{ site.ime | lower }} · osebna stran</p>
+  </div>
+</section>
+
+<section class="okvir razdelek">
+  <div class="razdelek-glava">
+    <p class="oznaka"><span class="st">三</span>zadnje objave</p>
+    <a href="/blog/">vse objave →</a>
+  </div>
+  <ul class="seznam">
+  {% for o in collections.objave | prvih(4) %}
+    <li>
+      <a class="vrstica" href="{{ o.url }}">
+        <time datetime="{{ o.date | isoDatum }}">{{ o.date | datum }}</time>
+        <span class="vrsta">{{ o.data.vrsta }}</span>
+        <span class="naslov">{{ o.data.title }}</span>
+        <span class="puscica" aria-hidden="true">→</span>
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+</section>
+
+<section class="okvir razdelek dva-stolpca">
+  <div>
+    <p class="oznaka"><span class="st">四</span>znanja</p>
+    <dl class="znanja">
+      {% for z in znanja %}
+      <div><dt>{{ z.ime }}</dt><dd><span class="nivo n{{ z.nivo }}" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nivo-besedilo">{{ "dobro" if z.nivo == 3 else "osnove" }}</span></dd></div>
+      {% endfor %}
+    </dl>
+  </div>
+  <div>
+    <p class="oznaka"><span class="st">五</span>v prostem času</p>
+    <ul class="prosti">
+      <li><strong>Ju-jitsu</strong><span>Disciplina in mirna glava pod pritiskom.</span></li>
+      <li><strong>Tek</strong><span>Vzdržljivost in rutina.</span></li>
+      <li><strong>Gore in hribi</strong><span>Kjer si zbistrim glavo.</span></li>
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+layout: base.njk
+---
+<article class="okvir objava">
+  <a class="nazaj" href="/blog/">← vse objave</a>
+  <header class="objava-glava">
+    <p class="oznaka"><span class="vrsta">{{ vrsta }}</span> · <time datetime="{{ page.date | isoDatum }}">{{ page.date | datum }}</time></p>
+    <h1>{{ title }}</h1>
+    {% if opis %}<p class="opis">{{ opis }}</p>{% endif %}
+    {% if orodja or koda %}
+    <ul class="orodja">
+      {% for o in orodja %}<li>{{ o }}</li>{% endfor %}
+      {% if koda %}<li><a href="{{ koda }}" rel="noopener noreferrer">koda ↗</a></li>{% endif %}
+    </ul>
+    {% endif %}
+  </header>
+
+  <div class="besedilo">
+    {{ content | safe }}
+  </div>
+
+  {% if slike %}
+  <div class="galerija">
+    {% for s in slike %}
+    <a href="/assets/img/projekti/{{ s.datoteka }}.jpg" class="slika" data-povecaj>
+      <img src="/assets/img/projekti/{{ s.datoteka }}-mala.jpg" alt="{{ s.opis }}" loading="lazy">
+      <span>{{ s.opis }}</span>
+    </a>
+    {% endfor %}
+  </div>
+  {% endif %}
+</article>
+
+<div class="povecava" id="povecava" hidden>
+  <button type="button" class="zapri" aria-label="Zapri sliko">zapri ✕</button>
+  <img src="data:," alt="">
+</div>

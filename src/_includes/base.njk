@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="{{ site.jezik }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if title %}{{ title }} · {% endif %}{{ site.ime }}</title>
+<meta name="description" content="{{ opis or site.opis }}">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+{#- Varnostna pravila: brskalnik sme naložiti samo stvari z naše strani in iz naštetih virov. -#}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'{% if site.goatcounter %} https://gc.zgo.at{% endif %}; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src {{ site.janez_url }}{% if site.goatcounter %} https://{{ site.goatcounter }}.goatcounter.com{% endif %}; frame-src https://www.youtube-nocookie.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<link rel="canonical" href="{{ site.url }}{{ page.url }}">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#1A1916">
+<meta property="og:title" content="{{ title or site.ime }}">
+<meta property="og:description" content="{{ opis or site.opis }}">
+<meta property="og:url" content="{{ site.url }}{{ page.url }}">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/style.css">
+<script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/janez.js" defer></script>
+{% if site.goatcounter %}<script data-goatcounter="https://{{ site.goatcounter }}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>{% endif %}
+</head>
+<body>
+<a class="preskok" href="#vsebina">Preskoči na vsebino</a>
+<header class="glava">
+  <a class="znamka" href="/" aria-label="{{ site.ime }} – domov">
+    <span>{{ site.ime }}</span>
+  </a>
+  <nav aria-label="Glavni meni">
+    <a href="/"{% if page.url == "/" %} aria-current="page"{% endif %}>domov</a>
+    <a href="/blog/"{% if "/blog/" in page.url %} aria-current="page"{% endif %}>blog</a>
+  </nav>
+</header>
+
+<main id="vsebina">
+{{ content | safe }}
+</main>
+
+<footer class="noga">
+  <p>© {{ leto }} {{ site.ime }}</p>
+  <p>statična stran, brez sledilcev in piškotkov</p>
+</footer>
+
+{% include "janez.njk" %}
+</body>
+</html>

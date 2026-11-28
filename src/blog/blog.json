@@ -1,0 +1,4 @@
+{
+  "layout": "objava.njk",
+  "permalink": "/blog/{{ page.fileSlug }}/"
+}

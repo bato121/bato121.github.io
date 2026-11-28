@@ -1,0 +1,38 @@
+---
+layout: base.njk
+title: Blog
+opis: Valentinovi projekti in zapiski.
+permalink: /blog/
+eleventyExcludeFromCollections: true
+---
+<section class="okvir blog-glava">
+  <div>
+    <p class="oznaka"><span class="st">一</span>blog</p>
+    <h1>Projekti in zapiski</h1>
+    <p class="opis">Vse na enem mestu. Projekti so stvari, ki sem jih naredil, zapiski pa misli in stvari, ki sem se jih naučil.</p>
+  </div>
+  <div class="filter" role="group" aria-label="Filter objav" hidden>
+    <button type="button" data-filter="vse" aria-pressed="true">vse</button>
+    <button type="button" data-filter="projekt" aria-pressed="false">projekti</button>
+    <button type="button" data-filter="zapisek" aria-pressed="false">zapiski</button>
+  </div>
+</section>
+
+<section class="okvir razdelek">
+  <ul class="seznam seznam-blog">
+  {% for o in collections.objave %}
+    <li data-vrsta="{{ o.data.vrsta }}">
+      <a class="vrstica" href="{{ o.url }}">
+        <time datetime="{{ o.date | isoDatum }}">{{ o.date | datum }}</time>
+        <span class="vrsta">{{ o.data.vrsta }}</span>
+        <span class="naslov-opis">
+          <span class="naslov">{{ o.data.title }}</span>
+          {% if o.data.opis %}<span class="povzetek">{{ o.data.opis }}</span>{% endif %}
+        </span>
+        <span class="puscica" aria-hidden="true">→</span>
+      </a>
+    </li>
+  {% endfor %}
+  </ul>
+  <p class="prazno" hidden>Tukaj še ni ničesar. Kmalu.</p>
+</section>

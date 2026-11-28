@@ -1,0 +1,11 @@
+[
+  { "ime": "Linux", "nivo": 3 },
+  { "ime": "Fusion 360", "nivo": 3 },
+  { "ime": "Podman", "nivo": 3 },
+  { "ime": "3D tisk", "nivo": 3 },
+  { "ime": "pfSense", "nivo": 3 },
+  { "ime": "Eagle PCB", "nivo": 2 },
+  { "ime": "Proxmox", "nivo": 2 },
+  { "ime": "C#", "nivo": 2 },
+  { "ime": "SQL", "nivo": 2 }
+]
