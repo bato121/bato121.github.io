@@ -101,13 +101,13 @@
     const [a, b] = meje(); x = Math.min(Math.max(x, a), b);
     j.style.transform = `translateX(${x}px)`;
     svg.style.transform = `scaleX(${smer})`;
-    obl.style.left = Math.max(8, x - 70) + "px";
+    obl.style.left = Math.max(8, x - 76) + "px";
     requestAnimationFrame(zanka);
   }
   // oči sledijo miški
   addEventListener("mousemove", (e) => {
     const r = j.getBoundingClientRect();
-    const dx = (e.clientX - (r.left + r.width / 2)) * smer, dy = e.clientY - (r.top + 30);
+    const dx = (e.clientX - (r.left + r.width / 2)) * smer, dy = e.clientY - (r.top + 22);
     const d = Math.hypot(dx, dy) || 1;
     oci.style.transform = `translate(${(dx / d * 2.5).toFixed(2)}px, ${(dy / d * 2).toFixed(2)}px)`;
   });

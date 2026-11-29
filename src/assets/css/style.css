@@ -262,12 +262,16 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 }
 
 /* ---------- Janez ---------- */
-.janez-znak .led-misli { fill: var(--rdeca); }
+.janez-znak .j-crte { fill: none; stroke: var(--papir); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.janez-znak .tanka { stroke-width: 1.1; }
+.janez-znak .j-ozadje { fill: var(--tus); }
+.janez-znak .j-oko { fill: var(--papir); stroke: none; }
+.janez-znak .led-misli { fill: var(--rdeca); stroke: none; }
 .janez-znak.razmislja .led-misli { animation: misli .7s ease-in-out infinite alternate; }
 @keyframes misli { to { opacity: .2; } }
 #ai-btn {
   position: fixed; left: 0; bottom: 8px; z-index: 9999;
-  width: 64px; height: 84px; padding: 0; border: 0; background: none; cursor: pointer;
+  width: 48px; height: 63px; padding: 0; border: 0; background: none; cursor: pointer;
 }
 #ai-btn svg { width: 100%; height: 100%; display: block; overflow: visible; }
 #ai-btn .j-telo { transform-origin: 32px 70px; }
@@ -285,7 +289,7 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 @keyframes maha { to { transform: rotate(-120deg); } }
 @keyframes mezik { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.15); } }
 .janez-oblacek {
-  position: fixed; bottom: 100px; z-index: 9999; padding: 7px 12px;
+  position: fixed; bottom: 78px; z-index: 9999; padding: 7px 12px;
   background: var(--tus); color: var(--papir); border: 1px solid var(--papir);
   font-size: 14px; white-space: nowrap;
   opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none;
@@ -348,3 +352,19 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 .diagram .d-naslov { font-family: var(--naslovi); font-size: 19px; }
 .diagram .d-mala { font-size: 12px; letter-spacing: .02em; }
 .diagram figcaption { margin-top: 10px; font-size: 13px; letter-spacing: .08em; color: var(--tiho); }
+
+/* ---------- Animacija omrežja ---------- */
+.animacija .a-crte { fill: none; stroke: var(--papir); stroke-width: 1; }
+.animacija .a-crte .a-poudarek { stroke: var(--rdeca); }
+.animacija .a-besedilo, .animacija .a-napisi, .animacija .a-staticno { fill: var(--papir); }
+.animacija .tiho { fill-opacity: .7; }
+.animacija .a-napisi text, .animacija .a-staticno { font-size: 13px; }
+.animacija .p-osebno { fill: var(--papir); }
+.animacija .p-gostje { fill: var(--rdeca); }
+.animacija .a-blok { fill: var(--rdeca); stroke: var(--rdeca); stroke-width: 2.5; }
+.animacija .a-blok text { stroke: none; }
+.animacija .a-staticno { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .animacija .a-paketi, .animacija .a-napisi { display: none; }
+  .animacija .a-staticno { display: inline; }
+}

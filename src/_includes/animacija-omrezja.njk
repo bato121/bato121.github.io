@@ -1,0 +1,65 @@
+{#- Animacija: kako paketi iz različnih VLAN-ov potujejo skozi stikalo in router.
+    Brez pravih naslovov in številk – samo princip. -#}
+<figure class="diagram animacija">
+<svg viewBox="0 0 720 440" role="img" aria-label="Animacija: računalnik, dostopna točka za goste in strežnik so vsak v svojem VLAN-u. Vsi so priklopljeni na stikalo, ki jih po trunk povezavi pošlje do routerja. Računalnik lahko na internet in do strežnika, promet gosta do strežnika pa požarni zid blokira.">
+<g class="a-crte">
+  <circle cx="360" cy="32" r="30"></circle>
+  <path d="M360 62 V80"></path>
+  <rect x="250" y="80" width="220" height="60" class="a-poudarek"></rect>
+  <path d="M360 140 V200"></path>
+  <rect x="210" y="200" width="300" height="56"></rect>
+  <path d="M120 320 V290 H300 V256 M360 256 V320 M600 320 V290 H420 V256"></path>
+  <rect x="40" y="320" width="160" height="46"></rect>
+  <rect x="280" y="320" width="160" height="46"></rect>
+  <rect x="520" y="320" width="160" height="46"></rect>
+</g>
+<g class="a-besedilo" text-anchor="middle">
+  <text x="360" y="36" class="d-mala">Internet</text>
+  <text x="360" y="108" class="d-naslov">Router</text>
+  <text x="360" y="128" class="d-mala">požarni zid med VLAN-i</text>
+  <text x="372" y="175" class="d-mala tiho" text-anchor="start">trunk – vsi VLAN-i po enem kablu</text>
+  <text x="360" y="226" class="d-naslov">Stikalo</text>
+  <text x="360" y="245" class="d-mala">Catalyst 2960-CG</text>
+  <text x="120" y="348">Računalnik</text>
+  <text x="360" y="348">Dostopna točka</text>
+  <text x="600" y="348">Strežnik</text>
+  <text x="120" y="388" class="d-mala tiho">VLAN osebno</text>
+  <text x="360" y="388" class="d-mala tiho">VLAN gostje</text>
+  <text x="600" y="388" class="d-mala tiho">VLAN strežniki</text>
+</g>
+
+<g class="a-paketi">
+  <!-- 1: računalnik → internet -->
+  <circle r="7" class="p-osebno" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.02;0.24;1" path="M120 320 V290 H300 V228 H360 V62"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.24;1"/>
+  </circle>
+  <!-- 2: računalnik → strežnik, skozi router (dovoljeno) -->
+  <circle r="7" class="p-osebno" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.30;0.62;1" path="M120 320 V290 H300 V228 H360 V110 V228 H420 V290 H600 V320"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.30;0.62;1"/>
+  </circle>
+  <!-- 3: gost → strežnik, router ga ustavi -->
+  <circle r="7" class="p-gostje" opacity="0">
+    <animateMotion dur="9s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.68;0.84;1" path="M360 320 V110"/>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.68;0.84;1"/>
+  </circle>
+  <g class="a-blok" opacity="0">
+    <path d="M478 96 L494 112 M494 96 L478 112"></path>
+    <text x="502" y="109" class="d-mala">blokirano</text>
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.84;0.98;1"/>
+  </g>
+</g>
+
+<g class="a-napisi" text-anchor="middle">
+  <text x="360" y="428" opacity="0">Računalnik gre na internet – stikalo ga po trunku pošlje routerju.
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.27;1"/></text>
+  <text x="360" y="428" opacity="0">Računalnik → strežnik: različna VLAN-a, zato gre promet skozi router, ki ga dovoli.
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.30;0.65;1"/></text>
+  <text x="360" y="428" opacity="0">Gost → strežnik: požarni zid na routerju tak promet zavrne.
+    <animate attributeName="opacity" dur="9s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.68;0.98;1"/></text>
+</g>
+<text x="360" y="428" text-anchor="middle" class="a-staticno">Vsaka naprava je v svojem VLAN-u, med njimi odloča požarni zid na routerju.</text>
+</svg>
+<figcaption>Kako potujejo paketi skozi stikalo (poenostavljeno)</figcaption>
+</figure>
