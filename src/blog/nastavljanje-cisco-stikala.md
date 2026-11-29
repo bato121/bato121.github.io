@@ -7,6 +7,7 @@ orodja: [Cisco IOS, VLAN, trunk, SSH, PuTTY]
 slike:
   - datoteka: stikalo-1
     opis: Cisco Catalyst 2960-CG
+    siroka: true
 ---
 
 ## Zakaj

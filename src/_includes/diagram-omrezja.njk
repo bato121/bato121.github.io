@@ -1,5 +1,5 @@
-<figure class="diagram">
-<svg viewBox="0 0 720 540" role="img" aria-label="Diagram omrežja: internet, pfSense z VPN, upravljano stikalo, dostopna točka z VLAN-oma za goste in družino ter Proxmox strežnik z VLAN-om homelab, v katerem so Nginx Proxy Manager, Immich in Nextcloud.">
+<figure class="diagram animacija">
+<svg viewBox="0 0 720 580" role="img" aria-label="Diagram omrežja: internet, pfSense z VPN, upravljano stikalo, dostopna točka z VLAN-oma za goste in družino ter Proxmox strežnik z VLAN-om homelab, v katerem so Nginx Proxy Manager, Immich in Nextcloud.">
 <g fill="none" stroke="#B9B2A3" stroke-width="1">
   <circle cx="360" cy="40" r="28"></circle>
   <path d="M360 68 V100"></path>
@@ -37,6 +37,39 @@
   <text x="575" y="473" class="d-mala">Immich</text>
   <text x="653" y="473" class="d-mala">Nextcloud</text>
 </g>
+<g class="a-paketi">
+  <circle r="7" class="p-prazno" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.02;0.18;1" path="M95 446 V380 H130 V292 H320 V248 H360 V68"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.18;1"/>
+  </circle>
+  <circle r="7" class="p-polno" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.24;0.50;1" path="M235 446 V380 H190 V292 H320 V248 H360 V142 V248 H400 V292 H560 V420 H575 V446"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.24;0.50;1"/>
+  </circle>
+  <circle r="7" class="p-prazno" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.56;0.68;1" path="M95 446 V380 H130 V292 H320 V248 H360 V150"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.56;0.68;1"/>
+  </circle>
+  <g class="a-blok" opacity="0">
+    <path d="M512 134 L528 150 M528 134 L512 150"></path>
+    <text x="536" y="147" class="d-mala">blokirano</text>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.68;0.78;1"/>
+  </g>
+  <circle r="7" class="p-vpn" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.82;0.98;1" path="M360 40 V248 H400 V292 H560 V420 H653 V446"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.82;0.98;1"/>
+  </circle>
+</g>
+<g class="a-napisi" text-anchor="middle">
+  <text x="360" y="566" opacity="0">Gost gre na internet – požarni zid to dovoli.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.21;1"/></text>
+  <text x="360" y="566" opacity="0">Družina → Immich: promet med VLAN-oma gre skozi pfSense, ki ga dovoli.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.24;0.53;1"/></text>
+  <text x="360" y="566" opacity="0">Gost → strežniki: požarni zid tak promet zavrne.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.56;0.79;1"/></text>
+  <text x="360" y="566" opacity="0">Od zunaj samo prek VPN-ja – do Nextclouda na strežniku.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.82;0.99;1"/></text>
+</g>
 </svg>
-<figcaption>Domače omrežje, na grobo</figcaption>
+<figcaption>Domače omrežje, na grobo – pike so paketi</figcaption>
 </figure>

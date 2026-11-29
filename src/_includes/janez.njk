@@ -1,7 +1,7 @@
 {# Asistent Janez – robotek, narisan s svinčnikom kot drevo na prvi strani, ki se sprehaja ob dnu zaslona, in okno za klepet #}
 <button id="ai-btn" type="button" aria-label="Odpri klepet z Janezom" aria-expanded="false" aria-controls="ai-box">
   <svg class="janez-znak" id="janez-telo" viewBox="0 0 64 84" aria-hidden="true">
-      <defs><filter id="janez-svincnik" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.1"/></filter></defs>
+      <defs><filter id="janez-svincnik" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale=".8"/></filter></defs>
       <g class="j-crte" filter="url(#janez-svincnik)">
         <g class="j-noga-l"><path d="M27 64 C27.2 69 26.8 73.4 27 78 C25.4 78.2 23.8 78 22 78.2"/></g>
         <g class="j-noga-d"><path d="M37 64 C36.8 69 37.2 73.4 37 78 C38.6 78.2 40.2 78 42 78.2"/></g>
@@ -10,7 +10,7 @@
           <circle class="led-misli" cx="32" cy="5" r="3"/>
           <path class="tanka" d="M4 24 h6 M4.4 31 h5.6 M4 38 h6 M54 24 h6 M54 31 h5.6 M54 38 h6"/>
           <path class="j-ozadje" d="M10.4 14.2 C24 13.6 40 14.4 53.8 14 C54.2 25 53.6 37 54 47.8 C40 48.4 24 47.6 10.2 48 C10.6 37 9.8 25 10.4 14.2 Z"/>
-          <path class="tanka" d="M16.2 20.2 C26.6 19.8 37.4 20.4 47.8 20 C48 27 47.6 34 47.8 40.8 C37.4 41.2 26.6 40.6 16.2 41 C16.4 34 16 27 16.2 20.2 Z"/>
+          <path class="tanka j-zaslon" d="M16.2 20.2 C26.6 19.8 37.4 20.4 47.8 20 C48 27 47.6 34 47.8 40.8 C37.4 41.2 26.6 40.6 16.2 41 C16.4 34 16 27 16.2 20.2 Z"/>
           <g class="j-oci"><rect class="j-oko" x="22" y="25" width="5" height="8"/><rect class="j-oko" x="37" y="25" width="5" height="8"/></g>
           <g class="j-roka-l"><path d="M22 54 C19.4 56.6 17 59.2 14 62"/></g>
           <g class="j-roka-d"><path d="M42 54 C44.6 56.6 47 59.2 50 62"/></g>
@@ -30,7 +30,7 @@
         <circle class="led-misli" cx="32" cy="5" r="3"/>
         <path class="tanka" d="M4 24 h6 M4.4 31 h5.6 M4 38 h6 M54 24 h6 M54 31 h5.6 M54 38 h6"/>
         <path class="j-ozadje" d="M10.4 14.2 C24 13.6 40 14.4 53.8 14 C54.2 25 53.6 37 54 47.8 C40 48.4 24 47.6 10.2 48 C10.6 37 9.8 25 10.4 14.2 Z"/>
-        <path class="tanka" d="M16.2 20.2 C26.6 19.8 37.4 20.4 47.8 20 C48 27 47.6 34 47.8 40.8 C37.4 41.2 26.6 40.6 16.2 41 C16.4 34 16 27 16.2 20.2 Z"/>
+        <path class="tanka j-zaslon" d="M16.2 20.2 C26.6 19.8 37.4 20.4 47.8 20 C48 27 47.6 34 47.8 40.8 C37.4 41.2 26.6 40.6 16.2 41 C16.4 34 16 27 16.2 20.2 Z"/>
         <rect class="j-oko" x="22" y="25" width="5" height="8"/><rect class="j-oko" x="37" y="25" width="5" height="8"/>
       </g>
     </svg>

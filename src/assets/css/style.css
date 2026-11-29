@@ -245,6 +245,9 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 .slika img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; filter: grayscale(.25) brightness(.92); transition: filter .25s; }
 .slika:hover img { filter: none; }
 .slika span { font-size: 13px; letter-spacing: .08em; color: var(--tiho); }
+/* široka slika (npr. stikalo): prikaže se cela, ne obrezana na 4:3 */
+.slika.siroka { grid-column: 1 / -1; max-width: 640px; }
+.slika.siroka img { aspect-ratio: auto; object-fit: contain; }
 
 .povecava { position: fixed; inset: 0; z-index: 10001; background: var(--zaslon); display: flex; align-items: center; justify-content: center; cursor: zoom-out; padding: 56px 24px 24px; }
 .povecava[hidden] { display: none; }
@@ -261,17 +264,30 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
   font-size: 13px; letter-spacing: .12em; color: var(--tiho);
 }
 
+/* ---------- Gumb na vrh (levo spodaj, da ne moti Janeza) ---------- */
+.na-vrh {
+  position: fixed; left: 20px; bottom: 20px; z-index: 9998;
+  padding: 8px 14px; background: var(--tus); color: var(--papir);
+  border: 1px solid var(--okvir); font-size: 14px; letter-spacing: .08em;
+  opacity: 0; visibility: hidden; transform: translateY(8px);
+  transition: opacity .25s, transform .25s, visibility .25s, border-color .2s, color .2s;
+}
+.na-vrh.vidno { opacity: 1; visibility: visible; transform: none; }
+.na-vrh:hover { color: var(--rdeca); border-color: var(--rdeca); }
+.na-vrh[hidden] { display: none; }
+
 /* ---------- Janez ---------- */
-.janez-znak .j-crte { fill: none; stroke: var(--papir); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.janez-znak .tanka { stroke-width: 1.1; }
+.janez-znak .j-crte { fill: none; stroke: var(--papir); stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; }
+.janez-znak .tanka { stroke-width: 1.7; }
 .janez-znak .j-ozadje { fill: var(--tus); }
+.janez-znak .j-zaslon { fill: var(--papir); fill-opacity: .14; }
 .janez-znak .j-oko { fill: var(--papir); stroke: none; }
 .janez-znak .led-misli { fill: var(--rdeca); stroke: none; }
 .janez-znak.razmislja .led-misli { animation: misli .7s ease-in-out infinite alternate; }
 @keyframes misli { to { opacity: .2; } }
 #ai-btn {
   position: fixed; left: 0; bottom: 8px; z-index: 9999;
-  width: 48px; height: 63px; padding: 0; border: 0; background: none; cursor: pointer;
+  width: 56px; height: 74px; padding: 0; border: 0; background: none; cursor: pointer;
 }
 #ai-btn svg { width: 100%; height: 100%; display: block; overflow: visible; }
 #ai-btn .j-telo { transform-origin: 32px 70px; }
@@ -289,7 +305,7 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 @keyframes maha { to { transform: rotate(-120deg); } }
 @keyframes mezik { 0%, 95%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.15); } }
 .janez-oblacek {
-  position: fixed; bottom: 78px; z-index: 9999; padding: 7px 12px;
+  position: fixed; bottom: 88px; z-index: 9999; padding: 7px 12px;
   background: var(--tus); color: var(--papir); border: 1px solid var(--papir);
   font-size: 14px; white-space: nowrap;
   opacity: 0; transform: translateY(6px); transition: opacity .2s, transform .2s; pointer-events: none;
@@ -353,18 +369,11 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 .diagram .d-mala { font-size: 12px; letter-spacing: .02em; }
 .diagram figcaption { margin-top: 10px; font-size: 13px; letter-spacing: .08em; color: var(--tiho); }
 
-/* ---------- Animacija omrežja ---------- */
-.animacija .a-crte { fill: none; stroke: var(--papir); stroke-width: 1; }
-.animacija .a-crte .a-poudarek { stroke: var(--rdeca); }
-.animacija .a-besedilo, .animacija .a-napisi, .animacija .a-staticno { fill: var(--papir); }
-.animacija .tiho { fill-opacity: .7; }
-.animacija .a-napisi text, .animacija .a-staticno { font-size: 13px; }
-.animacija .p-osebno { fill: var(--papir); }
-.animacija .p-gostje { fill: var(--rdeca); }
+/* ---------- Animacija omrežja (paketi v diagramih) ---------- */
+.animacija .a-napisi { fill: var(--papir); }
+.animacija .a-napisi text { font-size: 13px; }
+.animacija .p-polno { fill: var(--papir); stroke: var(--tus); stroke-width: 2.5; }
+.animacija .p-prazno { fill: var(--tus); stroke: var(--papir); stroke-width: 2.5; }
+.animacija .p-vpn { fill: var(--rdeca); stroke: var(--tus); stroke-width: 2.5; }
 .animacija .a-blok { fill: var(--rdeca); stroke: var(--rdeca); stroke-width: 2.5; }
 .animacija .a-blok text { stroke: none; }
-.animacija .a-staticno { display: none; }
-@media (prefers-reduced-motion: reduce) {
-  .animacija .a-paketi, .animacija .a-napisi { display: none; }
-  .animacija .a-staticno { display: inline; }
-}

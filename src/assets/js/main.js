@@ -51,3 +51,19 @@
   okno.addEventListener("click", zapri);
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !okno.hidden) zapri(); });
 })();
+
+// ---------- Gumb "na vrh": pokaže se, ko se pomakneš navzdol ----------
+(() => {
+  const g = document.getElementById("na-vrh");
+  if (!g) return;
+  g.hidden = false; // brez JavaScripta ga ni
+  const mirno = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const posodobi = () => g.classList.toggle("vidno", scrollY > 500);
+  addEventListener("scroll", posodobi, { passive: true });
+  posodobi();
+  g.addEventListener("click", (e) => {
+    e.preventDefault();
+    scrollTo({ top: 0, behavior: mirno ? "auto" : "smooth" });
+    document.querySelector(".znamka")?.focus({ preventScroll: true });
+  });
+})();

@@ -22,7 +22,7 @@ layout: base.njk
   {% if slike %}
   <div class="galerija">
     {% for s in slike %}
-    <a href="/assets/img/projekti/{{ s.datoteka }}.jpg" class="slika" data-povecaj>
+    <a href="/assets/img/projekti/{{ s.datoteka }}.jpg" class="slika{% if s.siroka %} siroka{% endif %}" data-povecaj>
       <img src="/assets/img/projekti/{{ s.datoteka }}-mala.jpg" alt="{{ s.opis }}" loading="lazy">
       <span>{{ s.opis }}</span>
     </a>
