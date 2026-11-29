@@ -1,67 +1,100 @@
-{#- Animacija: kako paketi iz različnih VLAN-ov potujejo skozi stikalo in router.
-    Narisano v istem slogu kot diagram v objavi "Domač strežnik". Brez pravih naslovov in številk. -#}
+{#- Animacija za zapiske o Cisco stikalu: sprednja stran stikala in kaj se zgodi s paketi.
+    Razporeditev vrat je enaka kot v primeru konfiguracije v objavi (izmišljena), brez pravih številk VLAN-ov in naslovov. -#}
 <figure class="diagram animacija">
-<svg viewBox="0 0 720 500" role="img" aria-label="Animacija: računalnik, dostopna točka za goste in strežnik so vsak v svojem VLAN-u. Vsi so priklopljeni na stikalo, ki jih po trunk povezavi pošlje do routerja. Računalnik lahko na internet in do strežnika, promet gosta do strežnika pa požarni zid blokira.">
+<svg viewBox="0 0 720 370" role="img" aria-label="Animacija sprednje strani stikala: vrata 1 in 2 sta v VLAN-u osebno, 3 in 4 v VLAN-u gostje, 5 do 8 so izklopljena, vrata 9 so trunk proti routerju. Paket iz VLAN-a osebno dobi na trunku oznako osebno, paket iz VLAN-a gostje oznako gostje. Na izklopljenih vratih se paket ustavi. Do stikala za upravljanje se pride samo prek SSH.">
 <g fill="none" stroke="#B9B2A3" stroke-width="1">
-  <circle cx="360" cy="40" r="28"></circle>
-  <path d="M360 68 V100"></path>
-  <rect x="250" y="100" width="220" height="64"></rect>
-  <path d="M360 164 V226"></path>
-  <rect x="240" y="226" width="240" height="60" stroke="#D2603F"></rect>
-  <path d="M300 286 V312 H120 V352 M360 286 V352 M420 286 V312 H600 V352"></path>
-  <rect x="30" y="330" width="180" height="104" stroke-dasharray="4 4" stroke-opacity="0.6"></rect>
-  <rect x="270" y="330" width="180" height="104" stroke-dasharray="4 4" stroke-opacity="0.6"></rect>
-  <rect x="510" y="330" width="180" height="104" stroke-dasharray="4 4" stroke-opacity="0.6"></rect>
-  <rect x="50" y="352" width="140" height="44"></rect>
-  <rect x="290" y="352" width="140" height="44"></rect>
-  <rect x="530" y="352" width="140" height="44"></rect>
+  <rect x="560" y="18" width="120" height="40"></rect>
+  <path d="M620 58 V150"></path>
+  <rect x="60" y="110" width="600" height="130" stroke-width="1.4"></rect>
+  <rect x="88" y="150" width="40" height="32" stroke-opacity="0.7"></rect>
+  <rect x="170" y="150" width="40" height="32"></rect>
+  <rect x="218" y="150" width="40" height="32"></rect>
+  <rect x="266" y="150" width="40" height="32" stroke-dasharray="4 3"></rect>
+  <rect x="314" y="150" width="40" height="32" stroke-dasharray="4 3"></rect>
+  <g stroke-opacity="0.4">
+    <rect x="384" y="150" width="40" height="32"></rect>
+    <rect x="432" y="150" width="40" height="32"></rect>
+    <rect x="480" y="150" width="40" height="32"></rect>
+    <rect x="528" y="150" width="40" height="32"></rect>
+    <path d="M392 158 l24 16 M416 158 l-24 16 M440 158 l24 16 M464 158 l-24 16 M488 158 l24 16 M512 158 l-24 16 M536 158 l24 16 M560 158 l-24 16"></path>
+  </g>
+  <rect x="600" y="150" width="40" height="32" stroke="#D2603F" stroke-width="1.6"></rect>
+  <path d="M170 100 H258 M266 100 H354 M384 100 H568" stroke-opacity="0.6"></path>
+  <path d="M190 182 V284 M286 182 V284"></path>
+  <path d="M404 182 V284" stroke-dasharray="4 4" stroke-opacity="0.6"></path>
+  <rect x="150" y="284" width="80" height="34"></rect>
+  <rect x="246" y="284" width="80" height="34" stroke-dasharray="4 3"></rect>
+  <rect x="364" y="284" width="80" height="34" stroke-opacity="0.6"></rect>
 </g>
 <g fill="#B9B2A3" text-anchor="middle">
-  <text x="360" y="45">Internet</text>
-  <text x="360" y="128" class="d-naslov">Router</text>
-  <text x="360" y="150" class="d-mala">požarni zid med VLAN-i</text>
-  <text x="372" y="200" class="d-mala" text-anchor="start" fill-opacity="0.7">trunk – vsi VLAN-i po enem kablu</text>
-  <text x="360" y="254" class="d-naslov">Stikalo</text>
-  <text x="360" y="274" class="d-mala" fill="#D2603F">Catalyst 2960-CG</text>
-  <text x="120" y="379">Računalnik</text>
-  <text x="360" y="379">Dostopna točka</text>
-  <text x="600" y="379">Strežnik</text>
-  <text x="120" y="422" class="d-mala" fill-opacity="0.75">VLAN osebno</text>
-  <text x="360" y="422" class="d-mala" fill-opacity="0.75">VLAN gostje</text>
-  <text x="600" y="422" class="d-mala" fill-opacity="0.75">VLAN strežniki</text>
+  <text x="620" y="43">Router</text>
+  <text x="76" y="132" class="d-mala" text-anchor="start" fill-opacity="0.75">Catalyst 2960-CG</text>
+  <text x="108" y="200" class="d-mala" fill-opacity="0.75">konzola</text>
+  <text x="190" y="144" class="d-mala">1</text><text x="238" y="144" class="d-mala">2</text>
+  <text x="286" y="144" class="d-mala">3</text><text x="334" y="144" class="d-mala">4</text>
+  <text x="404" y="144" class="d-mala" fill-opacity="0.5">5</text><text x="452" y="144" class="d-mala" fill-opacity="0.5">6</text>
+  <text x="500" y="144" class="d-mala" fill-opacity="0.5">7</text><text x="548" y="144" class="d-mala" fill-opacity="0.5">8</text>
+  <text x="648" y="171" class="d-mala" fill="#D2603F" text-anchor="start">9</text>
+  <text x="214" y="92" class="d-mala">VLAN osebno</text>
+  <text x="310" y="92" class="d-mala">VLAN gostje</text>
+  <text x="476" y="92" class="d-mala" fill-opacity="0.6">izklopljena</text>
+  <text x="604" y="100" class="d-mala" fill="#D2603F" text-anchor="end">trunk</text>
+  <text x="360" y="230" class="d-mala" fill-opacity="0.75">upravljalni VLAN</text>
+  <text x="190" y="306" class="d-mala">naprava</text>
+  <text x="286" y="306" class="d-mala">gost</text>
+  <text x="404" y="306" class="d-mala" fill-opacity="0.6">tuja naprava</text>
 </g>
 
 <g class="a-paketi">
-  <!-- 1: računalnik → internet -->
-  <circle r="7" class="p-polno" opacity="0">
-    <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.02;0.22;1" path="M120 352 V312 H300 V256 H360 V68"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.22;1"/>
+  <!-- 1: VLAN osebno → trunk, na trunku dobi oznako -->
+  <circle r="8" class="p-polno" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.02;0.22;1" path="M190 284 V212 H620 V58"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.22;1"/>
   </circle>
-  <!-- 2: računalnik → strežnik, skozi router (dovoljeno) -->
-  <circle r="7" class="p-polno" opacity="0">
-    <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.28;0.62;1" path="M120 352 V312 H300 V256 H360 V132 V256 H420 V312 H600 V352"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.28;0.62;1"/>
+  <g class="a-oznaka" opacity="0">
+    <rect x="12" y="-10" width="58" height="20"></rect><text x="41" y="4" text-anchor="middle">osebno</text>
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.175;0.22;1" path="M620 180 V58"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.175;0.22;1"/>
+  </g>
+  <!-- 2: VLAN gostje → isti trunk, druga oznaka -->
+  <circle r="8" class="p-prazno" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.27;0.47;1" path="M286 284 V212 H620 V58"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.27;0.47;1"/>
   </circle>
-  <!-- 3: gost → strežnik, router ga ustavi -->
-  <circle r="7" class="p-prazno" opacity="0">
-    <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.68;0.84;1" path="M360 352 V140"/>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.68;0.84;1"/>
+  <g class="a-oznaka" opacity="0">
+    <rect x="12" y="-10" width="52" height="20"></rect><text x="38" y="4" text-anchor="middle">gostje</text>
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.42;0.47;1" path="M620 180 V58"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.42;0.47;1"/>
+  </g>
+  <!-- 3: tuja naprava na izklopljenih vratih -->
+  <circle r="8" class="p-prazno" opacity="0">
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.52;0.62;1" path="M404 284 V190"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.52;0.62;1"/>
   </circle>
   <g class="a-blok" opacity="0">
-    <path d="M482 124 L498 140 M498 124 L482 140"></path>
-    <text x="506" y="137" class="d-mala">blokirano</text>
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.84;0.98;1"/>
+    <path d="M396 194 L412 210 M412 194 L396 210"></path>
+    <text x="420" y="207" class="d-mala" text-anchor="start">vrata so izklopljena</text>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.62;0.74;1"/>
+  </g>
+  <!-- 4: upravljanje prek SSH -->
+  <g opacity="0">
+    <circle r="8" class="p-vpn"></circle>
+    <g class="a-oznaka"><rect x="12" y="-10" width="40" height="20"></rect><text x="32" y="4" text-anchor="middle">SSH</text></g>
+    <animateMotion dur="12s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0;1;1" keyTimes="0;0.78;0.96;1" path="M620 58 V212 H360"/>
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.78;0.98;1"/>
   </g>
 </g>
 
 <g class="a-napisi" text-anchor="middle">
-  <text x="360" y="474" opacity="0">Računalnik gre na internet – stikalo ga po trunku pošlje routerju.
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.25;1"/></text>
-  <text x="360" y="474" opacity="0">Računalnik → strežnik: različna VLAN-a, zato gre promet skozi router, ki ga dovoli.
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.28;0.65;1"/></text>
-  <text x="360" y="474" opacity="0">Gost → strežnik: požarni zid na routerju tak promet zavrne.
-    <animate attributeName="opacity" dur="10s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.68;0.98;1"/></text>
+  <text x="360" y="352" opacity="0">Vrata 1–2 so access vrata v VLAN-u osebno. Na trunku paket dobi oznako VLAN-a (802.1Q).
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.02;0.25;1"/></text>
+  <text x="360" y="352" opacity="0">Vrata 3–4 so v VLAN-u gostje: po istem kablu gre z drugo oznako, router ju loči.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.27;0.50;1"/></text>
+  <text x="360" y="352" opacity="0">Neuporabljena vrata so izklopljena, zato naprava tam ne dobi povezave.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.52;0.75;1"/></text>
+  <text x="360" y="352" opacity="0">Za upravljanje do stikala samo prek SSH, v ločenem upravljalnem VLAN-u.
+    <animate attributeName="opacity" dur="12s" repeatCount="indefinite" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.78;0.99;1"/></text>
 </g>
 </svg>
-<figcaption>Kako potujejo paketi skozi stikalo (poenostavljeno) – pike so paketi</figcaption>
+<figcaption>Sprednja stran stikala in pot paketov (primer, poenostavljeno)</figcaption>
 </figure>

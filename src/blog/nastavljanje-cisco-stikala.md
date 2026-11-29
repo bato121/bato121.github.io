@@ -1,8 +1,8 @@
 ---
 title: Nastavljanje Cisco stikala
 date: 2026-11-29
-vrsta: projekt
-opis: Kako sem iz ukazne vrstice nastavil upravljano stikalo Cisco Catalyst 2960-CG – osnovne nastavitve, VLAN-i, trunk in varen dostop prek SSH.
+vrsta: zapisek
+opis: Zapiski o nastavljanju upravljanega stikala Cisco Catalyst 2960-CG iz ukazne vrstice – osnovne nastavitve, VLAN-i, trunk in dostop prek SSH.
 orodja: [Cisco IOS, VLAN, trunk, SSH, PuTTY]
 slike:
   - datoteka: stikalo-1
@@ -10,13 +10,11 @@ slike:
     siroka: true
 ---
 
-## Zakaj
+## O stikalu
 
-Cisco Catalyst 2960-CG je majhno upravljano stikalo z osmimi gigabitnimi vrati in dvema dodatnima vratoma za povezavo naprej (bakreni ali SFP). Nima ventilatorja, zato je tiho in primerno za domov. Upravljano stikalo pomeni, da ga lahko nastavljaš sam. Omrežje lahko razdeliš na VLAN-e, vsaka vrata pa posebej omejiš ali izklopiš.
+Cisco Catalyst 2960-CG je majhno upravljano stikalo z osmimi gigabitnimi vrati in dvema dodatnima vratoma za povezavo naprej (bakreni ali SFP). Nima ventilatorja, zato je tiho. Upravljano pomeni, da ga lahko nastaviš sam: omrežje razdeliš na VLAN-e, vsaka vrata pa posebej omejiš ali izklopiš. Nastavlja se v ukazni vrstici (Cisco IOS).
 
-Nastavljal sem ga v ukazni vrstici (Cisco IOS), ker se tako naučiš največ.
-
-> Imena, gesla, številke VLAN-ov in naslovi v primerih so izmišljeni. Pravih nastavitev svojega omrežja ne objavljam.
+> Imena, gesla, številke VLAN-ov, vrata in naslovi v primerih so izmišljeni.
 
 ## Prva povezava
 
@@ -60,18 +58,25 @@ exit
 interface range gi0/1 - 2
  switchport mode access
  switchport access vlan 10
+interface range gi0/3 - 4
+ switchport mode access
+ switchport access vlan 20
+interface range gi0/5 - 8
+ shutdown
 interface gi0/9
  switchport mode trunk
  switchport trunk native vlan <neuporabljen-vlan>
 ```
 
-Stikalo samo ne odloča, kdo sme govoriti s kom. Promet med VLAN-i gre skozi router, kjer ga požarni zid dovoli ali zavrne:
+Kaj se s tem zgodi s paketi na stikalu:
 
 {% include "animacija-omrezja.njk" %}
 
+Stikalo samo ne odloča, kdo sme govoriti s kom. Promet med VLAN-i gre po trunku do routerja, kjer ga požarni zid dovoli ali zavrne.
+
 ## Dostop prek SSH
 
-Za vsako spremembo ne želim nositi konzolnega kabla, zato stikalo dobi naslov v ločenem **upravljalnem VLAN-u**. Dostop je samo prek SSH, Telnet pa je izklopljen, ker pošilja gesla nešifrirano.
+Da za vsako spremembo ni treba nositi konzolnega kabla, stikalo dobi naslov v ločenem **upravljalnem VLAN-u**. Dostop naj bo samo prek SSH. Telnet izklopiš, ker pošilja gesla nešifrirano.
 
 ```
 ip domain-name <domena>
@@ -88,10 +93,10 @@ line vty 0 15
 
 ## Varnost
 
-- Vsa neuporabljena vrata so izklopljena (`shutdown`) in v VLAN-u, ki ne vodi nikamor.
-- Native VLAN na trunku ni privzeti VLAN 1.
-- Do upravljalnega VLAN-a lahko dostopajo samo moje naprave.
-- Na vratih za naprave je izklopljeno samodejno dogovarjanje trunka (`switchport nonegotiate`), da se naprava ne more predstaviti kot stikalo.
+- Neuporabljena vrata izklopiš (`shutdown`) in jih daš v VLAN, ki ne vodi nikamor.
+- Na trunku nastaviš native VLAN, ki ni privzeti VLAN 1.
+- Dostop do upravljalnega VLAN-a omejiš na svoje naprave.
+- Na vratih za naprave izklopiš samodejno dogovarjanje trunka (`switchport nonegotiate`), da se naprava ne more predstaviti kot stikalo.
 
 Na koncu ne pozabiš shraniti, sicer se po ponovnem zagonu vse izgubi:
 
@@ -99,13 +104,13 @@ Na koncu ne pozabiš shraniti, sicer se po ponovnem zagonu vse izgubi:
 copy running-config startup-config
 ```
 
-## Kaj se učim ob tem
+## Česa se ob tem naučiš
 
-- Delo v ukazni vrstici Cisco IOS in razlika med `running-config` in `startup-config`.
+- Dela v ukazni vrstici Cisco IOS in razlike med `running-config` in `startup-config`.
 - Kako VLAN-i in trunk delujejo v praksi, ne samo na papirju.
 - Kako zmanjšati možnosti za napad na samo stikalo.
 
-## Kaj bi še izboljšal
+## Kaj še lahko dodaš
 
 - **Port security**, ki na vratih dovoli samo znane naprave.
 - Sinhronizacijo časa prek NTP in pošiljanje dnevnikov na strežnik (syslog).

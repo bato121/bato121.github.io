@@ -372,8 +372,11 @@ h1 { font-family: var(--naslovi); font-weight: 300; font-size: clamp(2.6rem, 6vw
 /* ---------- Animacija omrežja (paketi v diagramih) ---------- */
 .animacija .a-napisi { fill: var(--papir); }
 .animacija .a-napisi text { font-size: 13px; }
-.animacija .p-polno { fill: var(--papir); stroke: var(--tus); stroke-width: 2.5; }
-.animacija .p-prazno { fill: var(--tus); stroke: var(--papir); stroke-width: 2.5; }
-.animacija .p-vpn { fill: var(--rdeca); stroke: var(--tus); stroke-width: 2.5; }
+/* paketi so v rdeči barvi poudarkov, s sijem okoli, da se dobro vidijo na temnem in svetlem */
+.animacija .p-polno { fill: var(--rdeca); stroke: var(--rdeca); stroke-opacity: .35; stroke-width: 10; paint-order: stroke; }
+.animacija .p-prazno { fill: var(--tus); stroke: var(--rdeca); stroke-width: 3.5; }
+.animacija .p-vpn { fill: var(--papir); stroke: var(--rdeca); stroke-width: 4; }
 .animacija .a-blok { fill: var(--rdeca); stroke: var(--rdeca); stroke-width: 2.5; }
 .animacija .a-blok text { stroke: none; }
+.animacija .a-oznaka rect { fill: var(--tus); stroke: var(--rdeca); stroke-width: 1.2; }
+.animacija .a-oznaka text { fill: var(--rdeca); font-size: 12px; letter-spacing: .02em; }
