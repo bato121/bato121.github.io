@@ -95,9 +95,9 @@ a:hover { color: var(--rdeca); }
 .glava nav { display: flex; gap: 28px; font-size: 15px; }
 .glava nav a { padding: 10px 0 4px; border-bottom: 1px solid transparent; }
 .glava nav a[aria-current="page"] { color: var(--rdeca); border-bottom-color: var(--rdeca); }
-.glava nav { align-items: baseline; }
-.tema-gumb { padding: 10px 0 4px; background: none; border: 0; border-bottom: 1px solid transparent; color: var(--papir); font: inherit; cursor: pointer; }
-.tema-gumb:hover { color: var(--rdeca); }
+.glava nav { align-items: center; }
+.tema-gumb { min-height: 40px; padding: 0 14px; background: none; border: 1px solid var(--okvir); border-radius: 999px; color: var(--papir); font: inherit; cursor: pointer; }
+.tema-gumb:hover { color: var(--rdeca); border-color: var(--rdeca); }
 .tema-gumb[hidden] { display: none; }
 
 /* ---------- Skupno ---------- */
