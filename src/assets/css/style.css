@@ -94,6 +94,7 @@ h1 { font-weight: 500; font-size: clamp(2rem, 5vw, 2.6rem); line-height: 1.15; l
 
 /* ---------- Uvod ---------- */
 .uvod { display: flex; flex-direction: column; gap: 16px; padding-top: 24px; padding-bottom: 64px; }
+.geslo { font-size: 20px; font-weight: 400; line-height: 1.5; margin-top: -6px; }
 .povezave { display: flex; flex-wrap: wrap; gap: 4px 20px; font-size: 15px; font-weight: 400; }
 .povezave a, .povezava-gumb { display: inline-block; padding: 6px 0; color: var(--rdeca); }
 .povezava-gumb { background: none; border: 0; font: inherit; cursor: pointer; }
