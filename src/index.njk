@@ -1,66 +1,44 @@
 ---
 layout: base.njk
 ---
-<section class="uvod okvir">
-  <div class="uvod-besedilo">
-    <p class="oznaka"><span class="st">一</span>o meni</p>
-    <h1>{{ site.ime }}</h1>
-    <p class="podnaslov">Sem študent računalništva in informatike na VSŠ Nova Gorica.</p>
-    <p class="opis">Programiram v C# in modeliram v Fusion 360. Rad se lotim stvari, ki jih še ne znam, in ne odneham, dokler ne delujejo. Tu zbiram svoje projekte in zapiske o tem, kar se sproti učim.</p>
-
-    <div class="kontakt" id="kontakt">
-      <p class="oznaka"><span class="st">二</span>kontakt</p>
-      {% if site.email_ime and site.email_domena %}
-      <a class="email" id="mail" href="#kontakt" data-ime="{{ site.email_ime }}" data-domena="{{ site.email_domena }}">e-pošta</a>
-      {% endif %}
-      <ul class="povezave">
-        <li><a href="{{ site.github }}" rel="noopener noreferrer">github ↗</a></li>
-        <li><a href="{{ site.printables }}" rel="noopener noreferrer">printables ↗</a></li>
-        <li><button type="button" class="povezava-gumb" data-odpri-janeza>vprašaj janeza</button></li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="uvod-risba">
-    <div class="risba">{% include "risba.njk" %}</div>
-    <p class="navpicno" aria-hidden="true">{{ site.ime | lower }} · osebna stran</p>
-  </div>
+<section class="okvir uvod">
+  <h1>{{ site.ime }}</h1>
+  <p class="opis">Študent računalništva in informatike na VSŠ Nova Gorica. Programiram v C#, modeliram v Fusion 360 in doma vzdržujem svoj strežnik. Tu zbiram projekte in zapiske o tem, kar se sproti učim.</p>
+  <ul class="povezave" id="kontakt">
+    <li><a href="{{ site.github }}" rel="noopener noreferrer">github</a></li>
+    <li><a href="{{ site.printables }}" rel="noopener noreferrer">printables</a></li>
+    <li><a href="mailto:{{ site.email }}">e-pošta</a></li>
+    <li><button type="button" class="povezava-gumb" data-odpri-janeza>vprašaj AI</button></li>
+  </ul>
 </section>
 
 <section class="okvir razdelek">
   <div class="razdelek-glava">
-    <p class="oznaka"><span class="st">三</span>zadnje objave</p>
+    <h2 class="oznaka">projekti in zapiski</h2>
     <a href="/blog/">vse objave →</a>
   </div>
-  <ul class="seznam">
-  {% for o in collections.objave | prvih(4) %}
+  <ul class="kartice">
+  {% for o in collections.objave | prvih(5) %}
     <li>
-      <a class="vrstica" href="{{ o.url }}">
-        <time datetime="{{ o.date | isoDatum }}">{{ o.date | datum }}</time>
-        <span class="vrsta">{{ o.data.vrsta }}</span>
-        <span class="naslov">{{ o.data.title }}</span>
-        <span class="puscica" aria-hidden="true">→</span>
+      <a class="kartica" href="{{ o.url }}">
+        {% if o.data.slike %}<img src="/assets/img/projekti/{{ o.data.slike[0].datoteka }}-mala.jpg" alt="" loading="lazy" width="112" height="80">{% endif %}
+        <span class="kartica-besedilo">
+          <span class="meta"><time datetime="{{ o.date | isoDatum }}">{{ o.date | datum }}</time> · {{ o.data.vrsta }}</span>
+          <span class="naslov">{{ o.data.title }}</span>
+          {% if o.data.opis %}<span class="povzetek">{{ o.data.opis }}</span>{% endif %}
+        </span>
       </a>
     </li>
   {% endfor %}
   </ul>
 </section>
 
-<section class="okvir razdelek dva-stolpca">
-  <div>
-    <p class="oznaka"><span class="st">四</span>znanja</p>
-    <dl class="znanja">
-      {% for z in znanja %}
-      <div><dt>{{ z.ime }}</dt><dd><span class="nivo n{{ z.nivo }}" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="nivo-besedilo">{{ "dobro" if z.nivo == 3 else "osnove" }}</span></dd></div>
-      {% endfor %}
-    </dl>
-  </div>
-  <div>
-    <p class="oznaka"><span class="st">五</span>v prostem času</p>
-    <ul class="prosti">
-      <li><strong>Ju-jitsu</strong><span>Disciplina in mirna glava pod pritiskom.</span></li>
-      <li><strong>Tek</strong><span>Vzdržljivost in rutina.</span></li>
-      <li><strong>Gore in hribi</strong><span>Kjer si zbistrim glavo.</span></li>
-    </ul>
-  </div>
+<section class="okvir razdelek kratko">
+  <h2 class="oznaka">znanja</h2>
+  <p>{% for z in znanja %}{{ z.ime }}{% if not loop.last %}, {% endif %}{% endfor %}.</p>
+</section>
+
+<section class="okvir razdelek kratko">
+  <h2 class="oznaka">v prostem času</h2>
+  <p>Ju-jitsu, tek in hribi.</p>
 </section>

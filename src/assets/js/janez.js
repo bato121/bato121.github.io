@@ -6,11 +6,12 @@
   const ime = box.dataset.ime || "";
   const btn = document.getElementById("ai-btn");
   const glava = document.getElementById("janez-glava");
-  const telo = document.getElementById("janez-telo");
+  const telo = document.getElementById("janez-telo") || glava;
   const log = document.getElementById("ai-log");
   const form = document.getElementById("ai-form");
   const input = document.getElementById("ai-input");
   const history = [];
+  let zadnji = null; // kdo je odprl klepet, da se fokus vrne tja
 
   // Besedilo z varnimi povezavami (samo https, nikoli HTML)
   const setText = (el, text) => {
@@ -35,15 +36,15 @@
   };
   const preklopi = (odpri) => {
     const odprt = box.classList.toggle("open", odpri);
-    btn.setAttribute("aria-expanded", odprt);
-    if (!log.children.length) add(`Živjo! Sem Janez. Vprašaj me karkoli o ${ime}ovih projektih.`, "ai-bot");
-    if (odprt) input.focus(); else btn.focus();
+    if (btn) btn.setAttribute("aria-expanded", odprt);
+    if (!log.children.length) add(`Živjo! Vprašaj me karkoli o ${ime}ovih projektih.`, "ai-bot");
+    if (odprt) input.focus(); else (zadnji || btn)?.focus();
   };
 
-  btn.addEventListener("click", () => preklopi());
+  if (btn) btn.addEventListener("click", () => preklopi());
   document.getElementById("ai-zapri").addEventListener("click", () => preklopi(false));
   document.querySelectorAll("[data-odpri-janeza]").forEach((el) =>
-    el.addEventListener("click", () => preklopi(true))
+    el.addEventListener("click", () => { zadnji = el; preklopi(true); })
   );
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && box.classList.contains("open")) preklopi(false);
@@ -62,10 +63,10 @@
         body: JSON.stringify({ messages: history.slice(-10) }),
       });
       const d = await r.json();
-      setText(wait, d.reply || d.error || "Janez trenutno ne more odgovoriti. Poskusi znova čez minuto.");
+      setText(wait, d.reply || d.error || "Asistent trenutno ne more odgovoriti. Poskusi znova čez minuto.");
       if (d.reply) history.push({ role: "assistant", content: d.reply });
     } catch {
-      wait.textContent = "Povezava z Janezom ni uspela. Preveri internet in poskusi znova.";
+      wait.textContent = "Povezava z asistentom ni uspela. Preveri internet in poskusi znova.";
     }
     glava.classList.remove("razmislja"); telo.classList.remove("razmislja");
     log.scrollTop = log.scrollHeight;
