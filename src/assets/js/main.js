@@ -52,6 +52,31 @@
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !okno.hidden) zapri(); });
 })();
 
+// ---------- Tema: gumb za preklop med temno in svetlo ----------
+(() => {
+  const g = document.getElementById("tema-gumb");
+  if (!g) return;
+  const html = document.documentElement;
+  const svetlaNaprava = matchMedia("(prefers-color-scheme: light)");
+  const trenutna = () => html.dataset.tema || (svetlaNaprava.matches ? "svetla" : "temna");
+  const posodobi = () => {
+    const t = trenutna();
+    g.textContent = t === "svetla" ? "☾ temna" : "☀ svetla";
+    g.setAttribute("aria-label", t === "svetla" ? "Preklopi na temno temo" : "Preklopi na svetlo temo");
+    document.querySelectorAll('meta[name="theme-color"]').forEach((m) =>
+      m.setAttribute("content", t === "svetla" ? "#EAE5DA" : "#1A1916"));
+  };
+  g.hidden = false; // brez JavaScripta gumba ni, tema pa sledi nastavitvi naprave
+  g.addEventListener("click", () => {
+    const nova = trenutna() === "svetla" ? "temna" : "svetla";
+    html.dataset.tema = nova;
+    try { localStorage.setItem("tema", nova); } catch {}
+    posodobi();
+  });
+  svetlaNaprava.addEventListener("change", posodobi);
+  posodobi();
+})();
+
 // ---------- Gumb "na vrh": pokaže se, ko se pomakneš navzdol ----------
 (() => {
   const g = document.getElementById("na-vrh");
